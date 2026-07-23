@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.R. College of Arts & Science</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--primary:#1e3a5f;--secondary:#c9a227;--accent:#e63946;--dark:#0a0e17;--light:#f8fafc;--glass:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.15);}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--light);overflow-x:hidden}
+.font-display{font-family:'Playfair Display',serif}
+.font-tamil{font-family:'Noto Sans Tamil',sans-serif}
+.nav-glass{background:rgba(10,14,23,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.nav-link{position:relative;padding:.5rem 1rem;color:rgba(255,255,255,0.7);transition:all .3s ease;font-weight:500;font-size:.9rem;letter-spacing:.5px}
+.nav-link:hover{color:var(--secondary)}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--secondary);transition:all .3s ease;transform:translateX(-50%)}
+.nav-link:hover::after{width:80%}
+.glass-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:20px;transition:all .4s cubic-bezier(0.4,0,0.2,1)}
+.glass-card:hover{transform:translateY(-6px);border-color:var(--secondary);box-shadow:0 20px 60px rgba(201,162,39,0.15)}
+.btn-primary{background:linear-gradient(135deg,var(--secondary),#d4af37);color:var(--dark);font-weight:700;padding:1rem 2.5rem;border-radius:50px;border:none;position:relative;overflow:hidden;transition:all .3s ease;letter-spacing:1px;display:inline-block;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(201,162,39,0.4)}
+.btn-outline{background:transparent;border:2px solid var(--secondary);color:var(--secondary);font-weight:600;padding:.875rem 2rem;border-radius:50px;transition:all .3s ease;display:inline-block;text-decoration:none}
+.btn-outline:hover{background:var(--secondary);color:var(--dark);box-shadow:0 0 30px rgba(201,162,39,0.3)}
+.stat-number{background:linear-gradient(135deg,var(--secondary),#f0d78c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.marquee-track{display:flex;animation:marquee 30s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.glow-text{text-shadow:0 0 40px rgba(201,162,39,0.3),0 0 80px rgba(201,162,39,0.1)}
+.dept-icon{width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,rgba(201,162,39,0.2),rgba(30,58,95,0.4));border:1px solid rgba(201,162,39,0.3);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--secondary);transition:all .4s ease}
+.glass-card:hover .dept-icon{transform:scale(1.1) rotate(5deg);box-shadow:0 0 30px rgba(201,162,39,0.3)}
+.form-input{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1rem 1.25rem;color:white;width:100%;transition:all .3s ease;font-family:'Inter',sans-serif}
+.form-input:focus{outline:none;border-color:var(--secondary);background:rgba(255,255,255,0.08);box-shadow:0 0 20px rgba(201,162,39,0.1)}
+.form-input::placeholder{color:rgba(255,255,255,0.4)}
+.mobile-menu{position:fixed;inset:0;background:rgba(10,14,23,0.98);backdrop-filter:blur(20px);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform .5s cubic-bezier(0.4,0,0.2,1)}
+.mobile-menu.active{transform:translateX(0)}
+.timeline-line{position:absolute;left:50%;width:2px;height:100%;background:linear-gradient(to bottom,var(--secondary),transparent);transform:translateX(-50%)}
+.timeline-dot{width:16px;height:16px;background:var(--secondary);border-radius:50%;border:3px solid var(--dark);position:absolute;left:50%;transform:translateX(-50%);box-shadow:0 0 20px rgba(201,162,39,0.5)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--secondary)}
+.hero-bg{background:linear-gradient(135deg,#0a0e17 0%,#1e3a5f 50%,#0a0e17 100%);position:relative;overflow:hidden}
+.hero-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5}
+.float-anim{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.pulse-glow{animation:pulseGlow 3s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(201,162,39,0.2)}50%{box-shadow:0 0 40px rgba(201,162,39,0.5)}}
+</style>
+</head>
+<body>
+
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-dark font-bold text-lg">KR</div>
+      <div>
+        <h1 class="font-display text-lg font-bold text-white leading-tight">K.R. College</h1>
+        <p class="text-xs text-gray-400 font-tamil">கோவில்பட்டி</p>
+      </div>
+    </div>
+    <div class="hidden lg:flex items-center gap-1">
+      <a href="#hero" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#courses" class="nav-link">Courses</a>
+      <a href="#departments" class="nav-link">Departments</a>
+      <a href="#facilities" class="nav-link">Facilities</a>
+      <a href="#events" class="nav-link">Events</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <button id="menu-btn" class="lg:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button id="close-menu" class="absolute top-6 right-6 text-white text-3xl"><i class="fas fa-times"></i></button>
+  <a href="#hero" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">Home</a>
+  <a href="#about" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">About</a>
+  <a href="#courses" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">Courses</a>
+  <a href="#departments" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">Departments</a>
+  <a href="#facilities" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">Facilities</a>
+  <a href="#events" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">Events</a>
+  <a href="#contact" class="text-2xl font-display text-white hover:text-yellow-400 transition mobile-link">Contact</a>
+</div>
+
+<!-- Hero Section -->
+<section id="hero" class="hero-bg relative w-full min-h-screen flex items-center justify-center pt-20">
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-yellow-500/10 rounded-full blur-3xl float-anim"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl float-anim" style="animation-delay:2s"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-yellow-500/5 rounded-full blur-3xl"></div>
+  </div>
+  <div class="relative z-10 text-center px-6 max-w-5xl py-20">
+    <div class="mb-6 inline-block">
+      <span class="px-4 py-2 rounded-full border border-yellow-500/30 text-yellow-400 text-sm font-medium tracking-widest uppercase bg-yellow-500/10 backdrop-blur-sm">Est. 1995 - Silver Jubilee 1997-2022</span>
+    </div>
+    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 glow-text leading-tight">K.R. College of<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-500 to-amber-600">Arts & Science</span></h1>
+    <p class="text-xl md:text-2xl text-gray-300 mb-4 font-light max-w-3xl mx-auto">Affiliated to Manonmaniam Sundaranar University, Tirunelveli</p>
+    <p class="text-lg text-gray-400 mb-10 font-tamil">கோவில்பட்டி - 628 503, தமிழ்நாடு</p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+    <div class="mt-16 flex flex-wrap justify-center gap-8">
+      <div class="text-center">
+        <div class="stat-number text-4xl font-bold font-display">1995</div>
+        <p class="text-gray-400 text-sm mt-1">Established</p>
+      </div>
+      <div class="text-center">
+        <div class="stat-number text-4xl font-bold font-display">30+</div>
+        <p class="text-gray-400 text-sm mt-1">Years</p>
+      </div>
+      <div class="text-center">
+        <div class="stat-number text-4xl font-bold font-display">10</div>
+        <p class="text-gray-400 text-sm mt-1">Acres</p>
+      </div>
+      <div class="text-center">
+        <div class="stat-number text-4xl font-bold font-display">11</div>
+        <p class="text-gray-400 text-sm mt-1">Courses</p>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+    <span class="text-xs text-gray-400 tracking-widest uppercase">Scroll</span>
+    <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2"><div class="w-1.5 h-3 bg-yellow-400 rounded-full animate-bounce"></div></div>
+  </div>
+</section>
+
+<!-- News Ticker -->
+<div class="relative z-20 bg-gradient-to-r from-yellow-900/20 via-yellow-800/10 to-yellow-900/20 border-y border-yellow-500/20 py-3 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 flex items-center gap-4">
+    <span class="text-yellow-400 font-bold text-sm whitespace-nowrap flex items-center gap-2"><i class="fas fa-bullhorn"></i> LATEST</span>
+    <div class="overflow-hidden flex-1">
+      <div class="marquee-track whitespace-nowrap">
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-calendar-alt text-yellow-500 mr-2"></i>Commencement of MSU Examinations 2025-2026 - 27-04-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-star text-yellow-500 mr-2"></i>29th College Day Celebration - 04-04-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-globe text-yellow-500 mr-2"></i>International Seminar MICROFEST 2026 - 04-03-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-laptop-code text-yellow-500 mr-2"></i>State Level Symposium iCUBE 2k26 - 03-03-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-briefcase text-yellow-500 mr-2"></i>WICE Campus Recruitment Drive 2026 - 24-01-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-calendar-alt text-yellow-500 mr-2"></i>Commencement of MSU Examinations 2025-2026 - 27-04-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-star text-yellow-500 mr-2"></i>29th College Day Celebration - 04-04-2026</span>
+        <span class="mx-8 text-gray-300 text-sm"><i class="fas fa-globe text-yellow-500 mr-2"></i>International Seminar MICROFEST 2026 - 04-03-2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About Section -->
+<section id="about" class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">About Us</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">Building Futures Since <span class="text-yellow-400">1995</span></h2>
+        <p class="text-gray-400 text-lg leading-relaxed mb-6">K.R. College of Arts & Science was established by the benevolent philanthropist <strong class="text-white">Thiru K. Ramasamy</strong>, Chairman of National Educational and Charitable Trust, Kovilpatti. The trust was established in 1984-1985 with a vision to provide quality higher education to economically disadvantaged students in rural areas.</p>
+        <p class="text-gray-400 text-lg leading-relaxed mb-8">Situated on <strong class="text-white">10 acres and 5.5 cents</strong> of land along National Highway NH7, just 4km from Kovilpatti town, our campus offers a serene learning environment amidst lush greenery. The college has obtained <strong class="text-white">2(f) status</strong> from the University Grants Commission, New Delhi.</p>
+        <div class="flex flex-wrap gap-4">
+          <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10">
+            <i class="fas fa-award text-yellow-400 text-xl"></i>
+            <div><p class="text-white font-bold">UGC 2(f)</p><p class="text-gray-500 text-xs">Recognized</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10">
+            <i class="fas fa-university text-yellow-400 text-xl"></i>
+            <div><p class="text-white font-bold">MSU Affiliated</p><p class="text-gray-500 text-xs">Tirunelveli</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 px-5 py-3 rounded-xl border border-white/10">
+            <i class="fas fa-landmark text-yellow-400 text-xl"></i>
+            <div><p class="text-white font-bold">Govt. Approved</p><p class="text-gray-500 text-xs">Tamil Nadu</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-r from-yellow-500/20 to-blue-500/20 rounded-3xl blur-3xl"></div>
+        <div class="relative glass-card p-8">
+          <div class="grid grid-cols-2 gap-6">
+            <div class="text-center p-6 bg-white/5 rounded-2xl border border-white/10">
+              <div class="stat-number text-4xl md:text-5xl font-bold font-display">1995</div>
+              <p class="text-gray-400 text-sm mt-2">Year Established</p>
+            </div>
+            <div class="text-center p-6 bg-white/5 rounded-2xl border border-white/10">
+              <div class="stat-number text-4xl md:text-5xl font-bold font-display">30+</div>
+              <p class="text-gray-400 text-sm mt-2">Years of Excellence</p>
+            </div>
+            <div class="text-center p-6 bg-white/5 rounded-2xl border border-white/10">
+              <div class="stat-number text-4xl md:text-5xl font-bold font-display">10</div>
+              <p class="text-gray-400 text-sm mt-2">Acres Campus</p>
+            </div>
+            <div class="text-center p-6 bg-white/5 rounded-2xl border border-white/10">
+              <div class="stat-number text-4xl md:text-5xl font-bold font-display">11</div>
+              <p class="text-gray-400 text-sm mt-2">Courses Offered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="relative z-10 py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="glass-card p-10 relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700"></div>
+        <div class="relative z-10">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 flex items-center justify-center mb-6 border border-yellow-500/30">
+            <i class="fas fa-eye text-yellow-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-4">Our Vision</h3>
+          <p class="text-gray-400 leading-relaxed">To provide quality education to the rural youth and create a responsible society through academic excellence, character building, and holistic development. We aim to be a center of learning that nurtures innovation, critical thinking, and social responsibility.</p>
+        </div>
+      </div>
+      <div class="glass-card p-10 relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700"></div>
+        <div class="relative z-10">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center mb-6 border border-blue-500/30">
+            <i class="fas fa-bullseye text-blue-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-4">Our Mission</h3>
+          <p class="text-gray-400 leading-relaxed">To offer affordable, quality higher education to economically poor boys and girls in and around Kovilpatti. We are committed to fostering academic excellence, promoting research, developing professional skills, and creating socially responsible citizens through value-based education.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Founder Section -->
+<section class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Our Inspiration</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">The Founder</h2>
+    </div>
+    <div class="max-w-4xl mx-auto glass-card p-10 md:p-16 text-center relative">
+      <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-4xl shadow-2xl shadow-yellow-500/30">
+        <i class="fas fa-user-tie text-white"></i>
+      </div>
+      <div class="mt-8">
+        <h3 class="font-display text-3xl md:text-4xl font-bold text-white mb-2">Thiru K. Ramasamy</h3>
+        <p class="text-yellow-400 text-lg font-medium mb-2">1936 - 2019</p>
+        <p class="text-gray-500 text-sm mb-6 font-tamil">அறம் - ஆற்றல் - கல்வி - ஈகை</p>
+        <p class="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">The benevolent philanthropist and Chairman of National Educational and Charitable Trust, Kovilpatti. His vision of providing higher education to economically disadvantaged students continues to guide our institution's noble mission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses Section -->
+<section id="courses" class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Academic Programs</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Courses We Offer</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">Six-semester degree programs (3 years) for UG and four-semester programs (2 years) for PG, affiliated to MSU Tirunelveli</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-book-open"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.A. English</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Literature & Communication</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Language Proficiency</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Critical Analysis</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-language"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.A. Tamil</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>தமிழ் இலக்கியம்</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Grammar & Linguistics</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Cultural Studies</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-shield-alt"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.A. Criminology & PA</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Cybercrime Investigation</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Forensic Systems</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Criminal Psychology</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-laptop-code"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.Sc. Computer Science</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Programming & Algorithms</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Database Management</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Web Development</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-dna"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.Sc. Biochemistry</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Molecular Biology</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Enzyme Technology</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Clinical Biochemistry</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-bacterium"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.Sc. Microbiology</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Microbial Genetics</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Immunology</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Industrial Microbiology</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-chart-line"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">B.Com (PA)</h3>
+        <p class="text-gray-400 text-sm mb-4">3 Years | 6 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Accounting & Auditing</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Business Law</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Corporate Secretaryship</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-graduation-cap"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">M.Sc. Programs</h3>
+        <p class="text-gray-400 text-sm mb-4">2 Years | 4 Semesters</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Advanced Research</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Specialized Electives</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Dissertation Project</li>
+        </ul>
+      </div>
+      <div class="glass-card p-8">
+        <div class="dept-icon mb-6"><i class="fas fa-plus-circle"></i></div>
+        <h3 class="font-display text-xl font-bold text-white mb-4">Add-on Courses</h3>
+        <p class="text-gray-400 text-sm mb-4">Skill Enhancement</p>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Naan Mudhalvan</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Entrepreneurship</li>
+          <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500 text-xs"></i>Professional Skills</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Departments Section -->
+<section id="departments" class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Academic Divisions</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Our Departments</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">Dedicated departments with qualified and efficient faculty members committed to academic excellence</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-pink-500/20 to-pink-600/10 flex items-center justify-center mb-4 border border-pink-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-book text-pink-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">English</h3><p class="text-gray-400 text-sm">Literature & Language</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center mb-4 border border-orange-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-language text-orange-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Tamil</h3><p class="text-gray-400 text-sm">தமிழ் துறை</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/10 flex items-center justify-center mb-4 border border-green-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-calculator text-green-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Commerce</h3><p class="text-gray-400 text-sm">Business & Accounting</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center mb-4 border border-blue-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code text-blue-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Computer Science</h3><p class="text-gray-400 text-sm">Programming & Tech</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 flex items-center justify-center mb-4 border border-purple-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-dna text-purple-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Biochemistry</h3><p class="text-gray-400 text-sm">Life Sciences</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-teal-500/20 to-teal-600/10 flex items-center justify-center mb-4 border border-teal-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-bacterium text-teal-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Microbiology</h3><p class="text-gray-400 text-sm">Microbial Sciences</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center mb-4 border border-red-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-shield-alt text-red-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">P.A. Science</h3><p class="text-gray-400 text-sm">Police Administration</p>
+      </div>
+      <div class="glass-card p-8 text-center group">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 flex items-center justify-center mb-4 border border-yellow-500/30 group-hover:scale-110 transition-transform"><i class="fas fa-flask text-yellow-400 text-2xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Physical Science</h3><p class="text-gray-400 text-sm">Physics & Chemistry</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Facilities Section -->
+<section id="facilities" class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Campus Life</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">World-Class Facilities</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">State-of-the-art infrastructure designed to support holistic learning and development</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 flex items-center justify-center border border-yellow-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-book-reader text-yellow-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Library</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">A treasure of textbooks, reference books, dictionaries, national journals, magazines, and newsletters. Total collection of <strong class="text-yellow-400">5,076 books</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center border border-blue-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-flask text-blue-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Laboratories</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Department-based laboratory facilities equipped with modern instruments for Computer Science, Biochemistry, and Microbiology.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500/20 to-green-600/10 flex items-center justify-center border border-green-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-bed text-green-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Hostel</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Separate hostels for boys and girls with comfortable accommodation. Boys hostel capacity of <strong class="text-green-400">50 beds</strong> with all amenities.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center border border-red-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-futbol text-red-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Sports</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Indoor and outdoor sports facilities for all students including cricket, volleyball, basketball, and athletics grounds.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 flex items-center justify-center border border-purple-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-dumbbell text-purple-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Gymnasium</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Well-equipped gym facility for students to maintain physical fitness and overall health.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-600/10 flex items-center justify-center border border-pink-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-utensils text-pink-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Cafeteria</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Hygienic canteen facility serving nutritious meals for staff and students at affordable prices.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 flex items-center justify-center border border-cyan-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-wifi text-cyan-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">IT Infrastructure</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Excellent IT infrastructure with computer labs, internet connectivity, and digital learning resources.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/10 flex items-center justify-center border border-amber-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-bus text-amber-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Transport</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Frequent transport facility available along with college-owned buses connecting Kovilpatti and surrounding areas.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8 group">
+        <div class="flex items-start gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 flex items-center justify-center border border-emerald-500/30 shrink-0 group-hover:scale-110 transition-transform"><i class="fas fa-first-aid text-emerald-400 text-xl"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg mb-2">Health Center</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">On-campus health center with first aid facility and medical care for students and staff.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Student Clubs -->
+<section class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Beyond Academics</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Student Clubs & Activities</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center mb-4 border border-red-500/30"><i class="fas fa-heart text-red-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Youth Red Cross</h3><p class="text-gray-400 text-sm">Social service and humanitarian activities</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center mb-4 border border-blue-500/30"><i class="fas fa-hands-helping text-blue-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">NSS Cell No. 132</h3><p class="text-gray-400 text-sm">National Service Scheme activities</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-purple-500/20 to-purple-600/10 flex items-center justify-center mb-4 border border-purple-500/30"><i class="fas fa-palette text-purple-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Fine Arts Club</h3><p class="text-gray-400 text-sm">Cultural and artistic expressions</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-green-500/20 to-green-600/10 flex items-center justify-center mb-4 border border-green-500/30"><i class="fas fa-leaf text-green-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Eco Club</h3><p class="text-gray-400 text-sm">Environmental awareness programs</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 flex items-center justify-center mb-4 border border-yellow-500/30"><i class="fas fa-camera text-yellow-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Photography Club</h3><p class="text-gray-400 text-sm">Visual storytelling and media</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center mb-4 border border-orange-500/30"><i class="fas fa-book text-orange-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Readers Club</h3><p class="text-gray-400 text-sm">Literary discussions and reading</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-pink-500/20 to-pink-600/10 flex items-center justify-center mb-4 border border-pink-500/30"><i class="fas fa-female text-pink-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">Women's Club</h3><p class="text-gray-400 text-sm">Empowerment and awareness programs</p>
+      </div>
+      <div class="glass-card p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 flex items-center justify-center mb-4 border border-cyan-500/30"><i class="fas fa-lightbulb text-cyan-400 text-xl"></i></div>
+        <h3 class="font-bold text-white mb-2">EDC</h3><p class="text-gray-400 text-sm">Entrepreneurship Development Cell</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Events Timeline -->
+<section id="events" class="relative z-10 py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Campus Life</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Recent Events</h2>
+    </div>
+    <div class="relative">
+      <div class="timeline-line hidden md:block"></div>
+      <div class="space-y-12">
+        <div class="relative md:flex items-center gap-8">
+          <div class="hidden md:block w-1/2 text-right pr-12">
+            <span class="text-yellow-400 text-sm font-bold">27 April 2026</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">MSU Examinations 2025-2026</h3>
+            <p class="text-gray-400 mt-2">Commencement of semester examinations for all UG and PG programs affiliated to Manonmaniam Sundaranar University.</p>
+          </div>
+          <div class="timeline-dot hidden md:block" style="top:20px"></div>
+          <div class="md:w-1/2 md:pl-12">
+            <div class="glass-card p-6 md:hidden">
+              <span class="text-yellow-400 text-sm font-bold">27 April 2026</span>
+              <h3 class="font-display text-lg font-bold text-white mt-1">MSU Examinations 2025-2026</h3>
+              <p class="text-gray-400 mt-2 text-sm">Commencement of semester examinations for all programs.</p>
+            </div>
+            <div class="hidden md:block w-full h-32 rounded-xl bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 flex items-center justify-center">
+              <i class="fas fa-clipboard-check text-yellow-400/30 text-5xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="relative md:flex items-center gap-8">
+          <div class="md:w-1/2 md:pr-12 md:text-right">
+            <div class="hidden md:block w-full h-32 rounded-xl bg-gradient-to-l from-yellow-500/10 to-transparent border border-yellow-500/20 flex items-center justify-center">
+              <i class="fas fa-trophy text-yellow-400/30 text-5xl"></i>
+            </div>
+          </div>
+          <div class="timeline-dot hidden md:block" style="top:20px"></div>
+          <div class="hidden md:block w-1/2 pl-12">
+            <span class="text-yellow-400 text-sm font-bold">04 April 2026</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">29th College Day Celebration</h3>
+            <p class="text-gray-400 mt-2">Annual college day with cultural performances, prize distribution, and felicitation of meritorious students.</p>
+          </div>
+          <div class="glass-card p-6 md:hidden">
+            <span class="text-yellow-400 text-sm font-bold">04 April 2026</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1">29th College Day Celebration</h3>
+            <p class="text-gray-400 mt-2 text-sm">Annual celebration with cultural performances and prize distribution.</p>
+          </div>
+        </div>
+        <div class="relative md:flex items-center gap-8">
+          <div class="hidden md:block w-1/2 text-right pr-12">
+            <span class="text-yellow-400 text-sm font-bold">04 March 2026</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">MICROFEST 2026</h3>
+            <p class="text-gray-400 mt-2">International Seminar and Inter Collegiate Meet organized by the Department of Microbiology.</p>
+          </div>
+          <div class="timeline-dot hidden md:block" style="top:20px"></div>
+          <div class="md:w-1/2 md:pl-12">
+            <div class="glass-card p-6 md:hidden">
+              <span class="text-yellow-400 text-sm font-bold">04 March 2026</span>
+              <h3 class="font-display text-lg font-bold text-white mt-1">MICROFEST 2026</h3>
+              <p class="text-gray-400 mt-2 text-sm">International Seminar and Inter Collegiate Meet.</p>
+            </div>
+            <div class="hidden md:block w-full h-32 rounded-xl bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 flex items-center justify-center">
+              <i class="fas fa-globe text-yellow-400/30 text-5xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="relative md:flex items-center gap-8">
+          <div class="md:w-1/2 md:pr-12 md:text-right">
+            <div class="hidden md:block w-full h-32 rounded-xl bg-gradient-to-l from-yellow-500/10 to-transparent border border-yellow-500/20 flex items-center justify-center">
+              <i class="fas fa-laptop-code text-yellow-400/30 text-5xl"></i>
+            </div>
+          </div>
+          <div class="timeline-dot hidden md:block" style="top:20px"></div>
+          <div class="hidden md:block w-1/2 pl-12">
+            <span class="text-yellow-400 text-sm font-bold">03 March 2026</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">iCUBE 2k26</h3>
+            <p class="text-gray-400 mt-2">State Level Technical Symposium organized by the Department of Computer Science with paper presentations and coding competitions.</p>
+          </div>
+          <div class="glass-card p-6 md:hidden">
+            <span class="text-yellow-400 text-sm font-bold">03 March 2026</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1">iCUBE 2k26</h3>
+            <p class="text-gray-400 mt-2 text-sm">State Level Technical Symposium by Computer Science Dept.</p>
+          </div>
+        </div>
+        <div class="relative md:flex items-center gap-8">
+          <div class="hidden md:block w-1/2 text-right pr-12">
+            <span class="text-yellow-400 text-sm font-bold">24 January 2026</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">WICE Campus Recruitment</h3>
+            <p class="text-gray-400 mt-2">Campus recruitment drive by WICE for final year students across all departments.</p>
+          </div>
+          <div class="timeline-dot hidden md:block" style="top:20px"></div>
+          <div class="md:w-1/2 md:pl-12">
+            <div class="glass-card p-6 md:hidden">
+              <span class="text-yellow-400 text-sm font-bold">24 January 2026</span>
+              <h3 class="font-display text-lg font-bold text-white mt-1">WICE Campus Recruitment</h3>
+              <p class="text-gray-400 mt-2 text-sm">Campus recruitment drive for final year students.</p>
+            </div>
+            <div class="hidden md:block w-full h-32 rounded-xl bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 flex items-center justify-center">
+              <i class="fas fa-briefcase text-yellow-400/30 text-5xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="relative md:flex items-center gap-8">
+          <div class="md:w-1/2 md:pr-12 md:text-right">
+            <div class="hidden md:block w-full h-32 rounded-xl bg-gradient-to-l from-yellow-500/10 to-transparent border border-yellow-500/20 flex items-center justify-center">
+              <i class="fas fa-handshake text-yellow-400/30 text-5xl"></i>
+            </div>
+          </div>
+          <div class="timeline-dot hidden md:block" style="top:20px"></div>
+          <div class="hidden md:block w-1/2 pl-12">
+            <span class="text-yellow-400 text-sm font-bold">28 June 2025</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">Entrepreneurship Workshop</h3>
+            <p class="text-gray-400 mt-2">One Day Workshop on Entrepreneurship organized by EDC for aspiring student entrepreneurs.</p>
+          </div>
+          <div class="glass-card p-6 md:hidden">
+            <span class="text-yellow-400 text-sm font-bold">28 June 2025</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1">Entrepreneurship Workshop</h3>
+            <p class="text-gray-400 mt-2 text-sm">One Day Workshop on Entrepreneurship by EDC.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="relative z-10 py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block">Get In Touch</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">We'd love to hear from you. Reach out for admissions, inquiries, or collaborations.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div class="glass-card p-10">
+        <h3 class="font-display text-2xl font-bold text-white mb-6">Send a Message</h3>
+        <form class="space-y-5">
+          <div class="grid md:grid-cols-2 gap-5">
+            <input type="text" placeholder="Your Name" class="form-input">
+            <input type="email" placeholder="Email Address" class="form-input">
+          </div>
+          <input type="text" placeholder="Subject" class="form-input">
+          <textarea rows="5" placeholder="Your Message" class="form-input resize-none"></textarea>
+          <button type="submit" class="btn-primary w-full">Send Message</button>
+        </form>
+      </div>
+      <div class="space-y-6">
+        <div class="glass-card p-8 flex items-start gap-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 flex items-center justify-center border border-yellow-500/30 shrink-0">
+            <i class="fas fa-map-marker-alt text-yellow-400 text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-lg mb-1">Address</h4>
+            <p class="text-gray-400">K.R. College of Arts & Science<br>K.R. Nagar, Kovilpatti - 628 503<br>Tamil Nadu, India</p>
+          </div>
+        </div>
+        <div class="glass-card p-8 flex items-start gap-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center border border-blue-500/30 shrink-0">
+            <i class="fas fa-phone text-blue-400 text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-lg mb-1">Phone</h4>
+            <p class="text-gray-400">+91-XXXX-XXXXXX<br>+91-XXXX-XXXXXX</p>
+          </div>
+        </div>
+        <div class="glass-card p-8 flex items-start gap-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500/20 to-green-600/10 flex items-center justify-center border border-green-500/30 shrink-0">
+            <i class="fas fa-envelope text-green-400 text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-lg mb-1">Email</h4>
+            <p class="text-gray-400">info@krcollege.net<br>principal@krcollege.net</p>
+          </div>
+        </div>
+        <div class="glass-card p-8 flex items-start gap-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 flex items-center justify-center border border-purple-500/30 shrink-0">
+            <i class="fas fa-globe text-purple-400 text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-lg mb-1">Website</h4>
+            <p class="text-gray-400">www.krcollege.net</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative z-10 border-t border-white/10 py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-dark font-bold text-lg">KR</div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">K.R. College of Arts & Science</h3>
+            <p class="text-xs text-gray-400 font-tamil">கோவில்பட்டி</p>
+          </div>
+        </div>
+        <p class="text-gray-400 leading-relaxed max-w-md">Established in 1995 by Thiru K. Ramasamy, providing quality higher education to economically disadvantaged students in rural Kovilpatti. Affiliated to MSU, Tirunelveli.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-4">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="#about" class="text-gray-400 hover:text-yellow-400 transition">About Us</a></li>
+          <li><a href="#courses" class="text-gray-400 hover:text-yellow-400 transition">Courses</a></li>
+          <li><a href="#departments" class="text-gray-400 hover:text-yellow-400 transition">Departments</a></li>
+          <li><a href="#facilities" class="text-gray-400 hover:text-yellow-400 transition">Facilities</a></li>
+          <li><a href="#events" class="text-gray-400 hover:text-yellow-400 transition">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-4">Courses</h4>
+        <ul class="space-y-2">
+          <li><a href="#courses" class="text-gray-400 hover:text-yellow-400 transition">B.A. English</a></li>
+          <li><a href="#courses" class="text-gray-400 hover:text-yellow-400 transition">B.A. Tamil</a></li>
+          <li><a href="#courses" class="text-gray-400 hover:text-yellow-400 transition">B.Sc. Computer Science</a></li>
+          <li><a href="#courses" class="text-gray-400 hover:text-yellow-400 transition">B.Com (PA)</a></li>
+          <li><a href="#courses" class="text-gray-400 hover:text-yellow-400 transition">M.Sc. Programs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">2026 K.R. College of Arts & Science. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-yellow-400 hover:border-yellow-500/30 transition"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-yellow-400 hover:border-yellow-500/30 transition"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-yellow-400 hover:border-yellow-500/30 transition"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-yellow-400 hover:border-yellow-500/30 transition"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-600 text-dark font-bold text-lg shadow-lg shadow-yellow-500/30 opacity-0 pointer-events-none transition-all duration-300 z-50 hover:scale-110">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// Mobile Menu
+const menuBtn = document.getElementById('menu-btn');
+const closeMenu = document.getElementById('close-menu');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+menuBtn.addEventListener('click', () => mobileMenu.classList.add('active'));
+closeMenu.addEventListener('click', () => mobileMenu.classList.remove('active'));
+mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('active')));
+
+// Smooth Scroll
+ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Back to Top
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 500) {
+    backToTop.classList.remove('opacity-0','pointer-events-none');
+    backToTop.classList.add('opacity-100','pointer-events-auto');
+  } else {
+    backToTop.classList.add('opacity-0','pointer-events-none');
+    backToTop.classList.remove('opacity-100','pointer-events-auto');
+  }
+});
+backToTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+// Nav background on scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 50) {
+    nav.style.background = 'rgba(10,14,23,0.95)';
+  } else {
+    nav.style.background = 'rgba(10,14,23,0.7)';
+  }
+});
+</script>
+
+</body>
+</html>
